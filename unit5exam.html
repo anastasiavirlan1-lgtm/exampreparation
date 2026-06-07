@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Exam Preparation - Unit 5: Stay in Touch</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .slide {
+            display: none;
+            min-height: 100vh;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .slide.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin: 15px 0 10px 0;
+        }
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .vocab-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .vocab-item .en { font-weight: bold; color: #2d3748; font-size: 1.1em; }
+        .vocab-item .de { color: #718096; font-size: 0.9em; }
+        .vocab-item .example { color: #4a5568; font-style: italic; margin-top: 5px; font-size: 0.9em; }
+        .grammar-box {
+            background: #e6fffa;
+            border: 2px solid #38b2ac;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .grammar-box h3 { color: #2c7a7b; }
+        .example-box {
+            background: #fff5f5;
+            border-left: 4px solid #fc8181;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        .pros { background: #f0fff4; padding: 15px; border-radius: 10px; border-top: 4px solid #48bb78; }
+        .cons { background: #fff5f5; padding: 15px; border-radius: 10px; border-top: 4px solid #f56565; }
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .nav-btn:hover { background: #764ba2; transform: translateY(-2px); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 1000;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+        .tip-box h3 { color: #fef3c7; margin-top: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        .media-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+        }
+        .media-icon {
+            font-size: 3em;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .letter-template {
+            background: #fffaf0;
+            border: 2px dashed #ed8936;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Georgia', serif;
+            line-height: 2;
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: #667eea;
+            transition: width 0.3s;
+            z-index: 1001;
+        }
+        .checklist {
+            list-style: none;
+        }
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .warning {
+            background: #fffaf0;
+            border-left: 4px solid #ed8936;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .pros-cons, .two-column { grid-template-columns: 1fr; }
+            .slide { padding: 20px; }
+            h1 { font-size: 1.8em; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 15</div>
+
+    <div class="slide active" id="slide1">
+        <div class="card" style="text-align: center; margin-top: 10vh;">
+            <div style="font-size: 5em; margin-bottom: 20px;">📚</div>
+            <h1 style="font-size: 3em; color: #667eea;">English Exam Preparation</h1>
+            <h2 style="border: none; color: #764ba2;">Unit 5: Stay in Touch</h2>
+            <p style="font-size: 1.3em; color: #718096; margin-top: 30px;">Media, Social Networks, Advice & Linking Words</p>
+            <div class="tip-box" style="margin-top: 40px;">
+                <p>🎯 <strong>Your Goal:</strong> Write about media, ask for and give advice, use linking words correctly, and know your irregular verbs!</p>
+            </div>
+            <p style="margin-top: 30px; color: #a0aec0;">Click "Next" to start studying! 👇</p>
+        </div>
+    </div>
+
+    <div class="slide" id="slide2">
+        <div class="card">
+            <h1>📱 Media in Your Life</h1>
+            <p style="text-align: center; margin-bottom: 20px; color: #718096;">What types of media do you use? When do you use them?</p>
+            <div class="media-card">
+                <div class="media-icon">📱</div>
+                <div>
+                    <h3>Smartphone / Mobile</h3>
+                    <p><strong>When?</strong> All day - at home, on the bus, before bed</p>
+                    <p><strong>Use for:</strong> Texting friends, social media, photos, games, music</p>
+                </div>
+            </div>
+            <div class="media-card">
+                <div class="media-icon">💻</div>
+                <div>
+                    <h3>Computer / Laptop</h3>
+                    <p><strong>When?</strong> For homework, watching videos, gaming</p>
+                    <p><strong>Use for:</strong> Research, writing, video chats, online games</p>
+                </div>
+            </div>
+            <div class="media-card">
+                <div class="media-icon">📺</div>
+                <div>
+                    <h3>TV / Streaming</h3>
+                    <p><strong>When?</strong> Evenings, weekends, with family</p>
+                    <p><strong>Use for:</strong> Movies, series, news, documentaries</p>
+                </div>
+            </div>
+            <div class="media-card">
+                <div class="media-icon">📻</div>
+                <div>
+                    <h3>Radio / Music Apps</h3>
+                    <p><strong>When?</strong> While doing homework, sports, travelling</p>
+                    <p><strong>Use for:</strong> Music, podcasts, news</p>
+                </div>
+            </div>
+            <div class="media-card">
+                <div class="media-icon">📰</div>
+                <div>
+                    <h3>Print Media (Books, Magazines)</h3>
+                    <p><strong>When?</strong> At school, before sleep, holidays</p>
+                    <p><strong>Use for:</strong> Reading stories, learning, relaxing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <div class="card">
+            <h1>👍 Pros & 👎 Cons of Media</h1>
+            <div class="pros-cons">
+                <div class="pros">
+                    <h3 style="color: #276749;">✅ Advantages (Pros)</h3>
+                    <ul class="checklist">
+                        <li><strong>Stay in touch</strong> with friends and family</li>
+                        <li><strong>Find information</strong> quickly for school</li>
+                        <li><strong>Share photos</strong> and experiences</li>
+                        <li><strong>Learn new things</strong> (videos, articles)</li>
+                        <li><strong>Have fun</strong> with games and videos</li>
+                        <li><strong>Join discussions</strong> and forums</li>
+                        <li><strong>Practical</strong> - helps with everyday life</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h3 style="color: #c53030;">❌ Disadvantages (Cons)</h3>
+                    <ul style="list-style: none;">
+                        <li style="padding: 8px 0;">⚠️ <strong>Addiction</strong> - can't stop using it</li>
+                        <li style="padding: 8px 0;">⚠️ <strong>Cyberbullying</strong> - nasty comments online</li>
+                        <li style="padding: 8px 0;">⚠️ <strong>Less face-to-face</strong> time with real friends</li>
+                        <li style="padding: 8px 0;">⚠️ <strong>Privacy problems</strong> - personal information shared</li>
+                        <li style="padding: 8px 0;">⚠️ <strong>Jealousy</strong> - comparing with others</li>
+                        <li style="padding: 8px 0;">⚠️ <strong>Fake information</strong> - not everything is true</li>
+                        <li style="padding: 8px 0;">⚠️ <strong>Waste of time</strong> - hours gone quickly</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tip-box">
+                <h3>💡 Exam Tip</h3>
+                <p>Use phrases like: <em>"On the one hand... On the other hand..."</em> or <em>"The good thing is... but the bad thing is..."</em></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide4">
+        <div class="card">
+            <h1>❤️ My Favourite & 💔 Least Favourite Media</h1>
+            <div class="two-column">
+                <div style="background: #f0fff4; padding: 20px; border-radius: 15px;">
+                    <h3 style="color: #276749;">My Favourite: Smartphone</h3>
+                    <p><strong>Why I like it:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>I can <strong>stay in touch</strong> with my friends all the time</li>
+                        <li>It's <strong>practical</strong> - I have everything in one place</li>
+                        <li>I can <strong>share photos</strong> quickly</li>
+                        <li>I can <strong>chat with</strong> my friends for free</li>
+                        <li>I can <strong>check</strong> my emails and profile anywhere</li>
+                    </ul>
+                    <div class="example-box" style="margin-top: 15px;">
+                        <p><strong>Example sentence:</strong></p>
+                        <p><em>"My favourite medium is my smartphone because I can stay in touch with my friends and share photos easily."</em></p>
+                    </div>
+                </div>
+                <div style="background: #fff5f5; padding: 20px; border-radius: 15px;">
+                    <h3 style="color: #c53030;">My Least Favourite: Social Networks</h3>
+                    <p><strong>Why I don't like them:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>People can be <strong>nasty</strong> and write mean comments</li>
+                        <li><strong>Cyber bullies</strong> often write nasty comments</li>
+                        <li>It's easy to become an <strong>addiction</strong></li>
+                        <li>People <strong>compare</strong> themselves too much</li>
+                        <li>You can get <strong>jealous</strong> of others</li>
+                    </ul>
+                    <div class="example-box" style="margin-top: 15px;">
+                        <p><strong>Example sentence:</strong></p>
+                        <p><em>"I like social networks least because cyber bullies often write nasty comments and it's easy to become an addiction."</em></p>
+                    </div>
+                </div>
+            </div>
+            <div class="warning">
+                <strong>⚠️ Remember:</strong> You must give <strong>reasons</strong> (weil/denn) for your opinions in the exam! Use "because" + sentence.
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide5">
+        <div class="card">
+            <h1>📝 Vocabulary: Media (Page 245)</h1>
+            <p style="text-align: center; color: #718096; margin-bottom: 20px;">Learn these words with German translations!</p>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="en">social network</div>
+                    <div class="de">soziales Netzwerk</div>
+                    <div class="example">"You can chat with all kinds of people in social networks."</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">nasty</div>
+                    <div class="de">garstig; gemein</div>
+                    <div class="example">nasty ↔ nice</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">cyber bully</div>
+                    <div class="de">jemand, der andere in sozialen Netzwerken belästigt oder mobbt</div>
+                    <div class="example">"Cyber bullies often write nasty comments."</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">media (pl.)</div>
+                    <div class="de">Medien</div>
+                    <div class="example">"Radio, TV and the internet are all different kinds of media."</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">jealous</div>
+                    <div class="de">eifersüchtig; neidisch</div>
+                    <div class="example">"Is Luke jealous of Jay?"</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">discussion</div>
+                    <div class="de">Diskussion</div>
+                    <div class="example">discussion → to discuss</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">practical</div>
+                    <div class="de">nützlich</div>
+                    <div class="example">"Smartphones are practical if you want to stay in touch."</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">to share</div>
+                    <div class="de">teilen</div>
+                    <div class="example">"Can we share it, please?"</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">addiction</div>
+                    <div class="de">Sucht; Abhängigkeit</div>
+                    <div class="example">"Social networks can become an addiction."</div>
+                </div>
+                <div class="vocab-item">
+                    <div class="en">mobile</div>
+                    <div class="de">Handy; Mobiltelefon</div>
+                    <div class="example">mobile = mobile phone</div>
+                </div>
+            </div>
+            <div class="tip-box">
+                <h3>🧠 Memory Trick</h3>
+                <p>Make sentences with <strong>3 new words</strong> every day! Example: "I use my <strong>mobile</strong> to <strong>share</strong> photos on <strong>social networks</strong>."</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide6">
+        <div class="card">
+            <h1>🔗 Media Collocations (Page 245)</h1>
+            <p style="text-align: center; color: #718096; margin-bottom: 20px;">These verbs + nouns go together!</p>
+            <table>
+                <tr><th>Verb</th><th>+ Noun</th><th>Example</th></tr>
+                <tr><td><strong>to check</strong></td><td>my emails / my profile / my friend's profile</td><td>"I check my emails every morning."</td></tr>
+                <tr><td><strong>to change</strong></td><td>my profile</td><td>"I changed my profile picture."</td></tr>
+                <tr><td><strong>to post</strong></td><td>photos / information</td><td>"Don't post personal information!"</td></tr>
+                <tr><td><strong>to share</strong></td><td>photos / information about...</td><td>"We share photos from the party."</td></tr>
+                <tr><td><strong>to read/write/reply to</strong></td><td>texts / text messages / emails</td><td>"I need to reply to her email."</td></tr>
+                <tr><td><strong>to send/receive</strong></td><td>texts / emails / photos / information</td><td>"I sent him a photo."</td></tr>
+                <tr><td><strong>to chat with</strong></td><td>a friend</td><td>"I chat with my best friend every day."</td></tr>
+                <tr><td><strong>to text</strong></td><td>a friend</td><td>"I'll text you later!"</td></tr>
+                <tr><td><strong>to stay in touch with</strong></td><td>a friend</td><td>"We stay in touch with old friends."</td></tr>
+                <tr><td><strong>to join</strong></td><td>a discussion / a social network / a forum</td><td>"I joined a new forum."</td></tr>
+                <tr><td><strong>to take part in</strong></td><td>a discussion / a video chat</td><td>"She took part in the video chat."</td></tr>
+                <tr><td><strong>to play</strong></td><td>video games</td><td>"He plays video games for hours."</td></tr>
+            </table>
+            <div class="warning">
+                <strong>⚠️ Important:</strong> In English we say "<strong>play video games</strong>" NOT "make video games" (make = herstellen!)
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide7">
+        <div class="card">
+            <h1>📖 More Vocabulary (Pages 244-247)</h1>
+            <h3>From Page 244 - Check-in:</h3>
+            <div class="vocab-grid">
+                <div class="vocab-item"><div class="en">to stay in touch (with)</div><div class="de">in Kontakt bleiben (mit)</div><div class="example">"Emails are a good way to stay in touch with your friends."</div></div>
+                <div class="vocab-item"><div class="en">interest</div><div class="de">Interesse</div><div class="example">interest → interesting → to be interested in</div></div>
+                <div class="vocab-item"><div class="en">paradise</div><div class="de">Paradies</div><div class="example">⚠️ Achtung Schreibung und Aussprache!</div></div>
+                <div class="vocab-item"><div class="en">print</div><div class="de">gedruckt; Druck-</div><div class="example">"I buy print magazines too."</div></div>
+                <div class="vocab-item"><div class="en">for</div><div class="de">wegen</div><div class="example">"I buy them for the posters." = because of</div></div>
+                <div class="vocab-item"><div class="en">to compare (with/to)</div><div class="de">vergleichen (mit)</div><div class="example">"We compare our scores and see who is best."</div></div>
+            </div>
+            <h3>From Page 246 - Dear Ruby:</h3>
+            <div class="vocab-grid">
+                <div class="vocab-item"><div class="en">agony aunt</div><div class="de">Kummerkastentante</div><div class="example">"She wrote a letter to her favourite magazine."</div></div>
+                <div class="vocab-item"><div class="en">whenever</div><div class="de">wann immer; jedes Mal, wenn</div><div class="example">"Whenever I ask my brother for something, he..."</div></div>
+                <div class="vocab-item"><div class="en">as soon as</div><div class="de">sobald</div><div class="example">"Things get better as soon as you talk about the problem."</div></div>
+                <div class="vocab-item"><div class="en">to overreact</div><div class="de">überreagieren</div><div class="example">"Don't overreact and write bad things about him."</div></div>
+                <div class="vocab-item"><div class="en">self-critical</div><div class="de">selbstkritisch</div><div class="example">"The advice is to be self-critical."</div></div>
+                <div class="vocab-item"><div class="en">piece of advice</div><div class="de">Rat; Ratschlag</div><div class="example">"Ruby gave me a great piece of advice."</div></div>
+            </div>
+            <h3>From Page 247 - Problems & Help:</h3>
+            <div class="vocab-grid">
+                <div class="vocab-item"><div class="en">understanding</div><div class="de">Verständnis</div><div class="example">understanding → to understand</div></div>
+                <div class="vocab-item"><div class="en">compromise</div><div class="de">Kompromiss</div><div class="example">"It isn't always easy to find a compromise."</div></div>
+                <div class="vocab-item"><div class="en">friendship</div><div class="de">Freundschaft</div><div class="example">"I think friendship is very important."</div></div>
+                <div class="vocab-item"><div class="en">cyberbullying</div><div class="de">Cyber-Mobbing</div><div class="example">"Sam needs help with the cyberbullying."</div></div>
+                <div class="vocab-item"><div class="en">to mediate</div><div class="de">vermitteln</div><div class="example">to mediate → mediation</div></div>
+                <div class="vocab-item"><div class="en">member</div><div class="de">Mitglied</div><div class="example">"Dave is a member of the Preston family."</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide8">
+        <div class="card">
+            <h1>🔗 Linking Words (Page 79)</h1>
+            <p style="text-align: center; color: #718096; margin-bottom: 20px;">Connect your sentences! These words make your English better.</p>
+            <table>
+                <tr><th>Linking Word</th><th>Meaning (German)</th><th>Use</th><th>Example</th></tr>
+                <tr><td><strong>until</strong></td><td>bis</td><td>Time - wait for something</td><td>"I never give my number <strong>until</strong> I've met them face-to-face."</td></tr>
+                <tr><td><strong>after</strong></td><td>nachdem</td><td>Time - sequence</td><td>"<strong>After</strong> I eat, I check my phone."</td></tr>
+                <tr><td><strong>before</strong></td><td>bevor</td><td>Time - prior</td><td>"Think <strong>before</strong> you post photos online!"</td></tr>
+                <tr><td><strong>as soon as</strong></td><td>sobald</td><td>Time - immediate</td><td>"<strong>As soon as</strong> somebody asks too many questions, I block them."</td></tr>
+                <tr><td><strong>when</strong></td><td>wenn</td><td>Time - general</td><td>"<strong>When</strong> you post photos, remember..."</td></tr>
+                <tr><td><strong>whenever</strong></td><td>wann immer</td><td>Time - every time</td><td>"<strong>Whenever</strong> somebody asks me, I don't always say yes."</td></tr>
+                <tr><td><strong>because</strong></td><td>weil</td><td>Reason</td><td>"I'm angry <strong>because</strong> she posted that awful photo."</td></tr>
+                <tr><td><strong>as</strong></td><td>da; weil</td><td>Reason (formal)</td><td>"<strong>As</strong> you were late, we decided to leave."</td></tr>
+                <tr><td><strong>so that</strong></td><td>damit; so dass</td><td>Purpose</td><td>"She adds people <strong>so that</strong> she has the longest list."</td></tr>
+            </table>
+            <div class="grammar-box">
+                <h3>🎯 Practice Exercise (from Page 79)</h3>
+                <p>Fill in the gaps:</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>I'm careful. I never give anyone my phone number <span class="highlight">until</span> I've met them face-to-face.</li>
+                    <li><span class="highlight">As soon as</span> somebody starts asking too many personal questions, I just block them.</li>
+                    <li><span class="highlight">Before</span> you post photos online, remember that <span class="highlight">when</span> you post them, they're probably on the internet forever!</li>
+                    <li>I'm angry with my cousin <span class="highlight">because</span> she posted that awful photo.</li>
+                    <li>She adds people to her list <span class="highlight">so that</span> she has the longest list.</li>
+                    <li><span class="highlight">As</span> I don't post pictures very often, I don't get much attention.</li>
+                    <li><span class="highlight">Whenever</span> somebody asks me to be their friend, I don't always say yes.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide9">
+        <div class="card">
+            <h1>🆘 Problems & How to Help</h1>
+            <h3>Common Problems Young People Have:</h3>
+            <div class="vocab-grid">
+                <div class="vocab-item" style="border-left-color: #f56565;"><div class="en">Cyberbullying</div><div class="de">Cyber-Mobbing</div><div class="example">Someone writes nasty comments or posts bad photos of you.</div></div>
+                <div class="vocab-item" style="border-left-color: #f56565;"><div class="en">Addiction to media</div><div class="de">Mediensucht</div><div class="example">You can't stop using your phone - even at night!</div></div>
+                <div class="vocab-item" style="border-left-color: #f56565;"><div class="en">Jealousy of friends</div><div class="de">Eifersucht auf Freunde</div><div class="example">Your friend has more followers or likes than you.</div></div>
+                <div class="vocab-item" style="border-left-color: #f56565;"><div class="en">Privacy problems</div><div class="de">Datenschutzprobleme</div><div class="example">You shared too much personal information online.</div></div>
+                <div class="vocab-item" style="border-left-color: #f56565;"><div class="en">Friendship problems</div><div class="de">Freundschaftsprobleme</div><div class="example">You had a fight with your best friend.</div></div>
+                <div class="vocab-item" style="border-left-color: #f56565;"><div class="en">Feeling upset</div><div class="de">aufgebracht; bestürzt</div><div class="example">"Why are you so upset?"</div></div>
+            </div>
+            <h3>How to Help / Give Advice (Page 79 - Useful Phrases):</h3>
+            <div class="two-column">
+                <div>
+                    <div class="grammar-box">
+                        <h3>💬 Giving Advice</h3>
+                        <ul style="list-style: none; margin-top: 10px;">
+                            <li>✅ <strong>My advice is to</strong> be self-critical / see it from the other side / find a compromise.</li>
+                            <li>✅ <strong>Why don't you</strong> talk to your friend / invite your friend over / text your friend?</li>
+                            <li>✅ <strong>The first/next step is to</strong> talk to / write to...</li>
+                            <li>✅ <strong>It's always a good idea to</strong> talk / try...</li>
+                            <li>✅ <strong>Have you tried</strong> talking to him / texting her?</li>
+                            <li>✅ <strong>Stop</strong> looking at... / thinking about... / worrying about...</li>
+                            <li>✅ <strong>It's important that you</strong> talk about / to...</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="grammar-box" style="background: #fef3c7; border-color: #f6ad55;">
+                        <h3 style="color: #c05621;">🤝 Showing Understanding</h3>
+                        <ul style="list-style: none; margin-top: 10px;">
+                            <li>💛 <strong>I'm sorry you're feeling sad / you're having trouble with...</strong></li>
+                            <li>💛 <strong>I understand how hard / difficult it is to...</strong></li>
+                            <li>💛 <strong>It's sad that you / he / she...</strong></li>
+                        </ul>
+                    </div>
+                    <div class="grammar-box" style="background: #e6fffa; border-color: #38b2ac;">
+                        <h3 style="color: #2c7a7b;">❓ Asking for Advice</h3>
+                        <ul style="list-style: none; margin-top: 10px;">
+                            <li>❓ <strong>I don't know what to do.</strong></li>
+                            <li>❓ <strong>I've got a big problem and need some advice.</strong></li>
+                            <li>❓ <strong>What shall I do?</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide10">
+        <div class="card">
+            <h1>📚 Grammar: Simple Past</h1>
+            <div class="grammar-box">
+                <h3>When do we use Simple Past?</h3>
+                <p style="font-size: 1.1em;">Use Simple Past for actions that are <strong>finished</strong> in the past!</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>🕐 Actions at a specific time in the past</li>
+                    <li>🕐 Finished actions in the past</li>
+                    <li>🕐 Stories and experiences</li>
+                </ul>
+            </div>
+            <div class="two-column">
+                <div class="grammar-box" style="background: #f0fff4; border-color: #48bb78;">
+                    <h3 style="color: #276749;">Regular Verbs</h3>
+                    <p>Infinitive + <strong>-ed</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li>play → <strong>played</strong></li>
+                        <li>watch → <strong>watched</strong></li>
+                        <li>try → <strong>tried</strong></li>
+                        <li>stop → <strong>stopped</strong></li>
+                    </ul>
+                    <div class="example-box" style="margin-top: 15px;">
+                        <p>"Yesterday I <strong>played</strong> video games."</p>
+                        <p>"Last week she <strong>posted</strong> a photo."</p>
+                    </div>
+                </div>
+                <div class="grammar-box" style="background: #fff5f5; border-color: #f56565;">
+                    <h3 style="color: #c53030;">Irregular Verbs</h3>
+                    <p>You must <strong>learn them!</strong> (Pages 310-311)</p>
+                    <ul style="margin-top: 10px;">
+                        <li>go → <strong>went</strong> → gone</li>
+                        <li>see → <strong>saw</strong> → seen</li>
+                        <li>write → <strong>wrote</strong> → written</li>
+                        <li>take → <strong>took</strong> → taken</li>
+                    </ul>
+                    <div class="example-box" style="margin-top: 15px;">
+                        <p>"I <strong>went</strong> to the cinema last Saturday."</p>
+                        <p>"She <strong>wrote</strong> a letter to the agony aunt."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box">
+                <h3>⏰ Time Signals for Simple Past</h3>
+                <p><strong>yesterday</strong> | <strong>last week/month/year</strong> | <strong>ago</strong> (2 days ago) | <strong>in 2023</strong> | <strong>when I was young</strong></p>
+            </div>
+            <div class="warning">
+                <strong>⚠️ Common Mistake:</strong> "I <span style="text-decoration: line-through; color: red;">have went</span>" → WRONG!<br>
+                "I <strong>went</strong>" → CORRECT! (Simple Past needs no "have")
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide11">
+        <div class="card">
+            <h1>📚 Grammar: Present Progressive</h1>
+            <div class="grammar-box">
+                <h3>When do we use Present Progressive?</h3>
+                <p style="font-size: 1.1em;">Use Present Progressive for actions happening <strong>RIGHT NOW</strong> or <strong>around now</strong>!</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>🔴 Actions happening at this moment</li>
+                    <li>🔴 Temporary situations (around now)</li>
+                    <li>🔴 Changing situations</li>
+                    <li>🔴 Future plans (with time expression)</li>
+                </ul>
+            </div>
+            <div class="grammar-box">
+                <h3>How to form it:</h3>
+                <p style="font-size: 1.3em; text-align: center; background: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    <strong>am/is/are</strong> + Verb + <strong>-ing</strong>
+                </p>
+                <div class="two-column" style="margin-top: 15px;">
+                    <div>
+                        <p><strong>I</strong> am playing → <strong>I'm playing</strong></p>
+                        <p><strong>You/We/They</strong> are playing → <strong>You're playing</strong></p>
+                        <p><strong>He/She/It</strong> is playing → <strong>He's playing</strong></p>
+                    </div>
+                    <div>
+                        <p><strong>Negative:</strong> I'm <strong>not</strong> playing</p>
+                        <p><strong>Question:</strong> <strong>Are</strong> you playing?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="example-box">
+                <h3>Examples:</h3>
+                <ul style="margin-left: 20px;">
+                    <li>"<strong>Right now</strong> I <strong>am writing</strong> a text about media." (at this moment)</li>
+                    <li>"<strong>These days</strong> I <strong>am reading</strong> a lot of English books." (around now)</li>
+                    <li>"More and more people <strong>are using</strong> social networks." (changing situation)</li>
+                    <li>"<strong>Tomorrow</strong> I <strong>am meeting</strong> my friends." (future plan)</li>
+                </ul>
+            </div>
+            <div class="tip-box">
+                <h3>⏰ Time Signals for Present Progressive</h3>
+                <p><strong>now</strong> | <strong>right now</strong> | <strong>at the moment</strong> | <strong>currently</strong> | <strong>these days</strong> | <strong>Look!</strong> | <strong>Listen!</strong></p>
+            </div>
+            <div class="warning">
+                <strong>⚠️ Remember:</strong> Some verbs are NOT normally used in progressive!<br>
+                <strong>love, like, want, need, know, think (opinion), have (possess)</strong><br>
+                "I <strong>like</strong> social networks." (NOT "I am liking...")
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide12">
+        <div class="card">
+            <h1>📋 Irregular Verbs (Pages 310-311)</h1>
+            <p style="text-align: center; color: #718096; margin-bottom: 20px;">These are the MOST IMPORTANT for your exam!</p>
+            <h3>⭐ Must-Know Verbs for Unit 5:</h3>
+            <table>
+                <tr><th>Infinitive</th><th>Simple Past</th><th>Past Participle</th><th>German</th></tr>
+                <tr><td><strong>be</strong></td><td>was/were</td><td>been</td><td>sein</td></tr>
+                <tr><td><strong>begin</strong></td><td>began</td><td>begun</td><td>beginnen</td></tr>
+                <tr><td><strong>break</strong></td><td>broke</td><td>broken</td><td>(zer)brechen</td></tr>
+                <tr><td><strong>bring</strong></td><td>brought</td><td>brought</td><td>(mit)bringen</td></tr>
+                <tr><td><strong>buy</strong></td><td>bought</td><td>bought</td><td>kaufen</td></tr>
+                <tr><td><strong>catch</strong></td><td>caught</td><td>caught</td><td>fangen</td></tr>
+                <tr><td><strong>choose</strong></td><td>chose</td><td>chosen</td><td>(aus)wählen</td></tr>
+                <tr><td><strong>come</strong></td><td>came</td><td>come</td><td>kommen</td></tr>
+                <tr><td><strong>do</strong></td><td>did</td><td>done</td><td>machen; tun</td></tr>
+                <tr><td><strong>draw</strong></td><td>drew</td><td>drawn</td><td>zeichnen</td></tr>
+                <tr><td><strong>drink</strong></td><td>drank</td><td>drunk</td><td>trinken</td></tr>
+                <tr><td><strong>drive</strong></td><td>drove</td><td>driven</td><td>fahren</td></tr>
+                <tr><td><strong>eat</strong></td><td>ate</td><td>eaten</td><td>essen</td></tr>
+                <tr><td><strong>fall</strong></td><td>fell</td><td>fallen</td><td>(hin)fallen</td></tr>
+                <tr><td><strong>feel</strong></td><td>felt</td><td>felt</td><td>fühlen</td></tr>
+                <tr><td><strong>find</strong></td><td>found</td><td>found</td><td>finden</td></tr>
+                <tr><td><strong>fly</strong></td><td>flew</td><td>flown</td><td>fliegen</td></tr>
+                <tr><td><strong>forget</strong></td><td>forgot</td><td>forgotten</td><td>vergessen</td></tr>
+                <tr><td><strong>get</strong></td><td>got</td><td>got</td><td>bekommen</td></tr>
+                <tr><td><strong>give</strong></td><td>gave</td><td>given</td><td>geben</td></tr>
+                <tr><td><strong>go</strong></td><td>went</td><td>gone</td><td>gehen; fahren</td></tr>
+                <tr><td><strong>grow</strong></td><td>grew</td><td>grown</td><td>wachsen</td></tr>
+                <tr><td><strong>have</strong></td><td>had</td><td>had</td><td>haben</td></tr>
+                <tr><td><strong>hear</strong></td><td>heard</td><td>heard</td><td>hören</td></tr>
+                <tr><td><strong>hide</strong></td><td>hid</td><td>hidden</td><td>(sich) verstecken</td></tr>
+                <tr><td><strong>hit</strong></td><td>hit</td><td>hit</td><td>schlagen; treffen</td></tr>
+                <tr><td><strong>hold</strong></td><td>held</td><td>held</td><td>(fest)halten</td></tr>
+                <tr><td><strong>hurt</strong></td><td>hurt</td><td>hurt</td><td>verletzen</td></tr>
+                <tr><td><strong>keep</strong></td><td>kept</td><td>kept</td><td>(auf)bewahren</td></tr>
+                <tr><td><strong>know</strong></td><td>knew</td><td>known</td><td>kennen; wissen</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="slide" id="slide13">
+        <div class="card">
+            <h1>📋 More Irregular Verbs (Page 311)</h1>
+            <table>
+                <tr><th>Infinitive</th><th>Simple Past</th><th>Past Participle</th><th>German</th></tr>
+                <tr><td><strong>lead</strong></td><td>led</td><td>led</td><td>(an)führen</td></tr>
+                <tr><td><strong>learn</strong></td><td>learnt/learned</td><td>learnt/learned</td><td>lernen</td></tr>
+                <tr><td><strong>leave</strong></td><td>left</td><td>left</td><td>(ver)lassen</td></tr>
+                <tr><td><strong>lend</strong></td><td>lent</td><td>lent</td><td>(ver)leihen</td></tr>
+                <tr><td><strong>let</strong></td><td>let</td><td>let</td><td>lassen</td></tr>
+                <tr><td><strong>lie</strong></td><td>lay</td><td>lain</td><td>liegen</td></tr>
+                <tr><td><strong>lose</strong></td><td>lost</td><td>lost</td><td>verlieren</td></tr>
+                <tr><td><strong>make</strong></td><td>made</td><td>made</td><td>machen; tun</td></tr>
+                <tr><td><strong>mean</strong></td><td>meant</td><td>meant</td><td>bedeuten; meinen</td></tr>
+                <tr><td><strong>meet</strong></td><td>met</td><td>met</td><td>treffen</td></tr>
+                <tr><td><strong>pay</strong></td><td>paid</td><td>paid</td><td>(be)zahlen</td></tr>
+                <tr><td><strong>put</strong></td><td>put</td><td>put</td><td>legen; setzen</td></tr>
+                <tr><td><strong>read</strong></td><td>read</td><td>read</td><td>lesen</td></tr>
+                <tr><td><strong>ride</strong></td><td>rode</td><td>ridden</td><td>fahren; reiten</td></tr>
+                <tr><td><strong>ring</strong></td><td>rang</td><td>rung</td><td>klingeln; läuten</td></tr>
+                <tr><td><strong>rise</strong></td><td>rose</td><td>risen</td><td>steigen</td></tr>
+                <tr><td><strong>run</strong></td><td>ran</td><td>run</td><td>laufen; rennen</td></tr>
+                <tr><td><strong>say</strong></td><td>said</td><td>said</td><td>sagen</td></tr>
+                <tr><td><strong>see</strong></td><td>saw</td><td>seen</td><td>sehen</td></tr>
+                <tr><td><strong>sell</strong></td><td>sold</td><td>sold</td><td>verkaufen</td></tr>
+                <tr><td><strong>send</strong></td><td>sent</td><td>sent</td><td>senden; verschicken</td></tr>
+                <tr><td><strong>shine</strong></td><td>shone</td><td>shone</td><td>scheinen</td></tr>
+                <tr><td><strong>shoot</strong></td><td>shot</td><td>shot</td><td>schießen</td></tr>
+                <tr><td><strong>show</strong></td><td>showed</td><td>shown</td><td>zeigen</td></tr>
+                <tr><td><strong>sing</strong></td><td>sang</td><td>sung</td><td>singen</td></tr>
+                <tr><td><strong>sink</strong></td><td>sank</td><td>sunk</td><td>untergehen; sinken</td></tr>
+                <tr><td><strong>sit</strong></td><td>sat</td><td>sat</td><td>sitzen</td></tr>
+                <tr><td><strong>sleep</strong></td><td>slept</td><td>slept</td><td>schlafen</td></tr>
+                <tr><td><strong>speak</strong></td><td>spoke</td><td>spoken</td><td>sprechen</td></tr>
+                <tr><td><strong>spend</strong></td><td>spent</td><td>spent</td><td>ausgeben; verbringen</td></tr>
+                <tr><td><strong>stand</strong></td><td>stood</td><td>stood</td><td>stehen</td></tr>
+                <tr><td><strong>steal</strong></td><td>stole</td><td>stolen</td><td>stehlen</td></tr>
+                <tr><td><strong>swim</strong></td><td>swam</td><td>swum</td><td>schwimmen</td></tr>
+                <tr><td><strong>take</strong></td><td>took</td><td>taken</td><td>nehmen</td></tr>
+                <tr><td><strong>teach</strong></td><td>taught</td><td>taught</td><td>unterrichten; lehren</td></tr>
+                <tr><td><strong>tell</strong></td><td>told</td><td>told</td><td>erzählen</td></tr>
+                <tr><td><strong>think</strong></td><td>thought</td><td>thought</td><td>(nach)denken; glauben</td></tr>
+                <tr><td><strong>throw</strong></td><td>threw</td><td>thrown</td><td>werfen</td></tr>
+                <tr><td><strong>understand</strong></td><td>understood</td><td>understood</td><td>verstehen</td></tr>
+                <tr><td><strong>wake up</strong></td><td>woke up</td><td>woken up</td><td>(auf)wachen; (auf)wecken</td></tr>
+                <tr><td><strong>wear</strong></td><td>wore</td><td>worn</td><td>anhaben; tragen</td></tr>
+                <tr><td><strong>win</strong></td><td>won</td><td>won</td><td>gewinnen; siegen</td></tr>
+                <tr><td><strong>write</strong></td><td>wrote</td><td>written</td><td>schreiben</td></tr>
+            </table>
+            <div class="tip-box">
+                <h3>🧠 Learning Tip</h3>
+                <p>Group verbs by pattern: <strong>ring-rang-rung, sing-sang-sung, swim-swam-swum</strong> or <strong>buy-bought-bought, think-thought-thought, bring-brought-brought</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide14">
+        <div class="card">
+            <h1>✍️ Writing: Letter to an Agony Aunt</h1>
+            <div class="tip-box">
+                <h3>📝 Structure of Your Letter</h3>
+                <p><strong>1. Greeting:</strong> Dear Ruby / Dear Agony Aunt,</p>
+                <p><strong>2. Introduction:</strong> Say who you are and what your problem is</p>
+                <p><strong>3. Main part:</strong> Explain the problem with details</p>
+                <p><strong>4. Ask for advice:</strong> "What shall I do?" / "I need your help."</p>
+                <p><strong>5. Closing:</strong> Yours, [Your Name]</p>
+            </div>
+            <div class="letter-template">
+                <p><strong>Dear Ruby,</strong></p>
+                <p>I'm a 13-year-old girl from Germany and I've got a big problem. I need some advice because I don't know what to do.</p>
+                <p>My best friend <strong>posted</strong> an awful photo of me on Instagram <strong>without asking me</strong>. All our classmates <strong>saw</strong> it and now they <strong>are laughing</strong> at me. I feel really upset and embarrassed. Yesterday I <strong>tried</strong> to talk to her about it, but she <strong>said</strong> it was just a joke.</p>
+                <p>I'm angry <strong>because</strong> she didn't ask me <strong>before</strong> she posted the photo. Now I don't want to be her friend anymore, but we <strong>have been</strong> friends since primary school. <strong>Whenever</strong> I see her at school, I feel sad.</p>
+                <p><strong>What shall I do?</strong> Should I tell our teacher? <strong>Have you tried</strong> talking to her parents?</p>
+                <p>Please help me!</p>
+                <p><strong>Yours,</strong><br>Emma</p>
+            </div>
+            <div class="grammar-box">
+                <h3>✅ Checklist for Your Letter:</h3>
+                <ul class="checklist">
+                    <li>Did you use <strong>linking words</strong> (because, before, whenever)?</li>
+                    <li>Did you use <strong>Simple Past</strong> for finished actions (posted, saw, tried, said)?</li>
+                    <li>Did you use <strong>Present Progressive</strong> for now (are laughing)?</li>
+                    <li>Did you use <strong>advice phrases</strong> (What shall I do? / Have you tried...?)</li>
+                    <li>Did you show <strong>feelings</strong> (upset, embarrassed, angry, sad)?</li>
+                    <li>Did you write <strong>at least 120 words</strong>?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide15">
+        <div class="card">
+            <h1>✍️ Writing: Answer to Agony Aunt & Media Text</h1>
+            <div class="two-column">
+                <div>
+                    <div class="grammar-box">
+                        <h3>💌 How to Answer a Letter</h3>
+                        <p><strong>1. Show understanding:</strong></p>
+                        <p>"I'm sorry you're feeling sad."</p>
+                        <p>"I understand how difficult it is to..."</p>
+                        <p><strong>2. Give advice:</strong></p>
+                        <p>"My advice is to talk to her."</p>
+                        <p>"Why don't you write her a letter?"</p>
+                        <p>"The first step is to find a compromise."</p>
+                        <p><strong>3. Be encouraging:</strong></p>
+                        <p>"I'm sure things will get better!"</p>
+                        <p>"Good luck!"</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="grammar-box" style="background: #fff5f5; border-color: #f56565;">
+                        <h3 style="color: #c53030;">📝 How to Write About Media</h3>
+                        <p><strong>Paragraph 1:</strong> Introduction</p>
+                        <p>"I use different kinds of media in my life."</p>
+                        <p><strong>Paragraph 2:</strong> What you use and when</p>
+                        <p>"My favourite medium is... because..."</p>
+                        <p>"I use it when... / I use it for..."</p>
+                        <p><strong>Paragraph 3:</strong> Pros and cons</p>
+                        <p>"On the one hand... On the other hand..."</p>
+                        <p><strong>Paragraph 4:</strong> What you like least + Conclusion</p>
+                        <p>"I like... least because..."</p>
+                        <p>"In my opinion, media is..."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="example-box">
+                <h3>Example Answer to Agony Aunt:</h3>
+                <p><strong>Dear Emma,</strong></p>
+                <p>I'm sorry you're feeling sad and upset. I understand how difficult it is when a friend does something like that.</p>
+                <p><strong>My advice is to</strong> talk to her again. <strong>Why don't you</strong> tell her exactly how you feel? <strong>It's important that you</strong> explain that she hurt you. <strong>Have you tried</strong> asking her to delete the photo?</p>
+                <p><strong>The first step is to</strong> stay calm. <strong>Stop</strong> worrying about what others think. If she is a real friend, she will understand and say sorry.</p>
+                <p>Good luck!<br><strong>Yours,</strong><br>Ruby</p>
+            </div>
+            <div class="tip-box">
+                <h3>🎯 Final Exam Tips</h3>
+                <p>✅ Always give <strong>reasons</strong> for your opinions (use because!)</p>
+                <p>✅ Use <strong>linking words</strong> to connect sentences</p>
+                <p>✅ Check your <strong>irregular verbs</strong> (go-went-gone, not go-goed!)</p>
+                <p>✅ Write <strong>at least 120 words</strong> for letters and texts</p>
+                <p>✅ Read your text again to check for mistakes!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 15;
+
+        function changeSlide(direction) {
+            document.getElementById('slide' + currentSlide).classList.remove('active');
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            document.getElementById('slide' + currentSlide).classList.add('active');
+            document.getElementById('slideCounter').textContent = currentSlide + ' / ' + totalSlides;
+            document.getElementById('progressBar').style.width = (currentSlide / totalSlides * 100) + '%';
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            window.scrollTo(0, 0);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        changeSlide(0);
+    </script>
+</body>
+</html>
